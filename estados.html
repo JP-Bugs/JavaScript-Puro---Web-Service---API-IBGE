@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Estados Brasileiros</title>
+    </head>
+    <body>
+        <h1>Estados Brasileiros</h1>
+        <ul id ='lista-estados'></ul>
+    </body>
+</html>
+
+<script>
+    fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
+    .then(response => response.json())
+    .then(estados => {
+        let lista = document.getElementById("lista-estados");
+        estados.forEach(estado => {
+            let item = document.createElement('li');
+            item.textContent = estado.nome + " (" + estado.sigla + ")";
+            lista.appendChild(item);
+        })
+    })
+    .catch(error => {
+        console.error("Erro ao ler o arquivo:", error);
+    });
+</script>
